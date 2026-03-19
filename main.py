@@ -1,16 +1,30 @@
 from Enemy import *
 from Zombie import *
-from Oger import *
+from Ogre import *
 
-enemy = Enemy('Zombie', 10, 1)
-big_zombie = Enemy('Big Zombie', 100, 10)
-# enemy.type_of_enemy = 'Zombie'
-# # enemy2 = Enemy()
-# # enemy2.health_points = 100
+def battle(e1: Enemy, e2: Enemy):
+    e1.talk()
+    e2.talk()
 
-# # print(enemy1.health_points)
-# # print(enemy2.health_points)
+    while e1.health_points > 0 and e2.health_points > 0:
+        print('------------------')
+        e1.special_attack()
+        e2.special_attack()
+        print(f'{e1.get_type_of_enemy()}: {e1.health_points} HP left')
+        print(f'{e2.get_type_of_enemy()}: {e2.health_points} HP left')
+        e2.attack()
+        e1.health_points -= e2.attack_damage
+        e1.attack()
+        e2.health_points -= e1.attack_damage
 
+    print('--------------------')
 
-# print(f'{enemy.type_of_enemy} has {enemy.health_points} health points and can do an attack of {enemy.attack_damage}')
-print(enemy.talk())
+    if e1.health_points >0:
+        print(f"{e1.get_type_of_enemy()} Wins!")
+    else:
+        print(f"{e2.get_type_of_enemy()} Wins!")
+
+zombie = Zombie(10, 1)
+ogre = Ogre(20,3)
+
+battle(zombie, ogre)
